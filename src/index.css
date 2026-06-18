@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo Black", "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+
+  --color-peach: #f2dfd0;
+  --color-cream: #faf3eb;
+  --color-paper: #fff9f4;
+  --color-ink: #111111;
+  --color-ink-muted: #4a4a4a;
+  --color-teal: #3dbfb0;
+  --color-teal-dark: #2a9d8f;
+  --color-red: #e8453c;
+  --color-red-dark: #c7362f;
+  --color-yellow: #f5c832;
+  --color-sky: #7ec8e3;
+  --color-lilac: #c4b5fd;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Brutalist sharp utilities */
+.sharp {
+  border: 2px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+.sharp-sm {
+  border: 2px solid var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.sharp-hover {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sharp-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+.sharp-hover:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+
+.section-pad {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+/* Background animations */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(12px, -18px) rotate(4deg);
+  }
+  66% {
+    transform: translate(-8px, 10px) rotate(-3deg);
+  }
+}
+
+@keyframes drift-reverse {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-14px, 12px) rotate(-5deg);
+  }
+}
+
+@keyframes splash-pulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.15) rotate(8deg);
+    opacity: 0.4;
+  }
+}
+
+@keyframes brush-stroke {
+  0%,
+  100% {
+    transform: translateX(0) scaleX(1);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateX(20px) scaleX(1.1);
+    opacity: 0.35;
+  }
+}
+
+@keyframes drop-fall {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.5;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-drift {
+  animation: drift 14s ease-in-out infinite;
+}
+
+.anim-drift-reverse {
+  animation: drift-reverse 16s ease-in-out infinite;
+}
+
+.anim-splash {
+  animation: splash-pulse 6s ease-in-out infinite;
+}
+
+.anim-brush {
+  animation: brush-stroke 8s ease-in-out infinite;
+}
+
+.anim-drop {
+  animation: drop-fall 5s ease-in-out infinite;
+}
+
+.anim-wiggle {
+  animation: wiggle 3s ease-in-out infinite;
+}
+
+.anim-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+@keyframes cta-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes card-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-1deg);
+  }
+  75% {
+    transform: rotate(1deg);
+  }
+}
+
+.cta-bounce {
+  animation: cta-bounce 2.5s ease-in-out infinite;
+}
+
+.cta-bounce:hover {
+  animation: none;
+}
+
+.card-wiggle {
+  animation: card-wiggle 4s ease-in-out infinite;
+}
+
+.card-wiggle:hover {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-bounce,
+  .card-wiggle {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-drift,
+  .anim-drift-reverse,
+  .anim-splash,
+  .anim-brush,
+  .anim-drop,
+  .anim-wiggle,
+  .anim-spin-slow {
+    animation: none;
+  }
+}
